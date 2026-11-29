@@ -1,6 +1,7 @@
 import PriorityQueue from "js-priority-queue";
 import pointsData from "../json_files/coords.json";
 import pathsData from "../json_files/paths.json";
+import cartPathsData from "../json_files/cartPaths.json";
 import buildingPathsData from "../json_files/buildingPaths.json";
 import jaywalkingPathsData from "../json_files/jaywalkingPaths.json";
 import parkingPathsData from "../json_files/parkingPaths.json";
@@ -48,9 +49,10 @@ export function createGraph(
   jaywalking: boolean,
   grass: boolean,
   parking: boolean,
+  cart: boolean = false,
 ): createResult {
   const points: Point[] = pointsData;
-  var paths: Path[] = pathsData;
+  var paths: Path[] = cart ? cartPathsData : pathsData;
 
   if (buildings) {
     var buildingPaths: Path[] = buildingPathsData;

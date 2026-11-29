@@ -138,10 +138,10 @@ const MapBox: React.FC<ChildProps> = ({ stops, triggerRerender, toggleError }) =
   const standardIcon = createStandardIcon();
 
   // Retrieve graph data
-  var data = createGraph(buildings, jaywalking, grass, parking);
+  var settings = JSON.parse(localStorage.getItem("settings")!);
+  var data = createGraph(buildings && !settings.golfCart, jaywalking, grass, parking, settings.golfCart);
   var pointMap = data.pointMap;
   var graphData = JSON.parse(localStorage.getItem("graphData")!);
-  var settings = JSON.parse(localStorage.getItem("settings")!);
 
   function currentLocationHandler() {
     var currentSettings = JSON.parse(localStorage.getItem("settings")!);
@@ -252,7 +252,7 @@ const MapBox: React.FC<ChildProps> = ({ stops, triggerRerender, toggleError }) =
 
     setPaths(tempPaths);
     triggerRerender();
-  }, [stops, buildings, jaywalking, grass, parking]);
+  }, [stops, buildings, jaywalking, grass, parking, settings.golfCart]);
 
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>;
@@ -518,7 +518,8 @@ const MapBox: React.FC<ChildProps> = ({ stops, triggerRerender, toggleError }) =
       </div>
       <div className="text-md flex h-3/40 w-full items-center justify-center rounded-b-sm bg-white/50 font-bold max-xl:text-xs max-sm:h-5/40 dark:bg-black/50">
         <button
-          className={`ml-[3%] flex inline-block h-8/10 w-fit items-center rounded-sm border-2 border-[#a48100] px-1 text-center dark:border-[#ffca09] ${!buildings ? "bg-[#a48100] hover:bg-[#a48100]/80 text-neutral-200 dark:bg-[#ffca09] dark:text-neutral-700 dark:hover:bg-[#ffca09]/80" : "bg-[#ffca09]/50 text-neutral-600 dark:text-neutral-50 hover:bg-[#ffca09]/60"} cursor-pointer text-center font-bold`}
+          className={`ml-[3%] flex inline-block h-8/10 w-fit items-center rounded-sm border-2 border-[#a48100] px-1 text-center dark:border-[#ffca09] ${!buildings ? "bg-[#a48100] hover:bg-[#a48100]/80 text-neutral-200 dark:bg-[#ffca09] dark:text-neutral-700 dark:hover:bg-[#ffca09]/80" : "bg-[#ffca09]/50 text-neutral-600 dark:text-neutral-50 hover:bg-[#ffca09]/60"} cursor-pointer text-center font-bold disabled:pointer-events-none disabled:opacity-50 disabled:grayscale`}
+          disabled={settings.golfCart}
           onClick={() => setBuilding(!buildings)}
         >
           Buildings
@@ -527,7 +528,7 @@ const MapBox: React.FC<ChildProps> = ({ stops, triggerRerender, toggleError }) =
           className={`ml-[3%] flex inline-block h-8/10 w-fit items-center rounded-sm border-2 border-[#a48100] px-1 text-center dark:border-[#ffca09] ${!jaywalking ? "bg-[#a48100] hover:bg-[#a48100]/80 text-neutral-200 dark:bg-[#ffca09] dark:text-neutral-700 dark:hover:bg-[#ffca09]/80" : "bg-[#ffca09]/50 text-neutral-600 dark:text-neutral-50 hover:bg-[#ffca09]/60"} cursor-pointer text-center font-bold`}
           onClick={() => setJaywalking(!jaywalking)}
         >
-          Jaywalking
+          {settings.golfCart ? "Mount curbs" : "Jaywalking"}
         </button>
         <button
           className={`ml-[3%] flex inline-block h-8/10 w-fit items-center rounded-sm border-2 border-[#a48100] px-1 text-center dark:border-[#ffca09] ${!parking ? "bg-[#a48100] hover:bg-[#a48100]/80 text-neutral-200 dark:bg-[#ffca09] dark:text-neutral-700 dark:hover:bg-[#ffca09]/80" : "bg-[#ffca09]/50 text-neutral-600 dark:text-neutral-50 hover:bg-[#ffca09]/60"} cursor-pointer text-center font-bold`}

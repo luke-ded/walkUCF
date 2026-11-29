@@ -24,6 +24,7 @@ function HomePage() {
         walkSpeed: 3,
         saveRoute: true,
         showLocation: true,
+        golfCart: false,
       }),
     );
   }

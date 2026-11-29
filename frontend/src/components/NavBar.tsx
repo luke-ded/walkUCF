@@ -3,6 +3,7 @@ import { CiLight } from "react-icons/ci";
 import { CiSettings } from "react-icons/ci";
 import { CiCircleInfo } from "react-icons/ci";
 import { FaWalking } from "react-icons/fa";
+import { MdElectricRickshaw } from "react-icons/md";
 import { useState } from "react";
 
 interface ChildProps {
@@ -19,6 +20,7 @@ const NavBar: React.FC<ChildProps> = ({
   settings,
 }) => {
   const [dark, setDark] = useState(true);
+  const golfCart = JSON.parse(localStorage.getItem("settings")!)?.golfCart;
 
   const darkModeHandler = () => {
     setDark(!dark);
@@ -38,9 +40,16 @@ const NavBar: React.FC<ChildProps> = ({
   return (
     <div className="flex h-1/21 w-full max-w-full justify-between border-b-2 border-[#ffca09] bg-black/85 px-3 lg:h-1/14">
       <div className="flex items-center">
-        <FaWalking size={20} className="h-6/10 w-auto text-[#ffca09]" />
+        {golfCart ? (
+          <MdElectricRickshaw
+            size={20}
+            className="h-6/10 w-auto text-[#ffca09]"
+          />
+        ) : (
+          <FaWalking size={20} className="h-6/10 w-auto text-[#ffca09]" />
+        )}
         <h1 className="ml-3 text-3xl font-semibold text-neutral-200 max-sm:text-2xl">
-          walkUCF
+          {golfCart ? "cartUCF" : "walkUCF"}
         </h1>
       </div>
       <div className="flex items-center text-neutral-200">

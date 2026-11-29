@@ -19,6 +19,7 @@ const Settings: React.FC<ChildProps> = ({
       walkSpeed: 3,
       saveRoute: true,
       showLocation: true,
+      golfCart: false,
     };
     localStorage.setItem("settings", JSON.stringify(settings));
   } else var settings = JSON.parse(settingsData);
@@ -38,6 +39,7 @@ const Settings: React.FC<ChildProps> = ({
   const [newWalkSpeed, setNewWalkSpeed] = useState(startUnits);
   const [saveRoute, setSaveRoute] = useState(settings.saveRoute);
   const [showLocation, setShowLocation] = useState(settings.showLocation);
+  const [golfCart, setGolfCart] = useState(settings.golfCart);
   const [info, setInfo] = useState(false);
 
   function setWalkSpeedHandler(inputWalkSpeed: string) {
@@ -76,6 +78,7 @@ const Settings: React.FC<ChildProps> = ({
         walkSpeed: walkSpeed,
         saveRoute: saveRoute,
         showLocation: showLocation,
+        golfCart: golfCart,
       }),
     );
 
@@ -170,6 +173,23 @@ const Settings: React.FC<ChildProps> = ({
                 </div>
               </div>
             )}
+            <div className="mt-5 flex w-full items-center justify-center">
+              <h1 className="mr-2 text-xl max-md:text-lg">Golf Cart Mode:</h1>
+              <div className="flex h-10 w-38 cursor-pointer rounded-xl border-2 border-[#a48100] bg-white/70 dark:border-[#ffe68c] dark:bg-black/40">
+                <div
+                  className={`flex h-full w-5/10 items-center justify-center rounded-l-lg border-r-2 border-[#a48100] dark:border-[#ffe68c] ${golfCart ? "bg-[#ffe68c]/35" : "bg-transparent"}`}
+                  onClick={() => setGolfCart(true)}
+                >
+                  <h1>Yes</h1>
+                </div>
+                <div
+                  className={`flex h-full w-5/10 items-center justify-center rounded-r-lg ${!golfCart ? "bg-[#ffe68c]/35" : "bg-transparent"}`}
+                  onClick={() => setGolfCart(false)}
+                >
+                  <h1>No</h1>
+                </div>
+              </div>
+            </div>
           </div>
           <div className="flex h-2/8 w-full items-center justify-center mt-2">
             <button
